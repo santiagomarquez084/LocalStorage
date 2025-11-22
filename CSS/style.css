@@ -1,0 +1,165 @@
+/* Dark-mode professional UI theme
+   - Paleta oscura elegante con color principal destacado (cian/neón)
+   - Tipografía moderna (Inter)
+   - Componentes: contenedores, tarjetas, inputs, botones, formularios, tablas, modales
+   - Responsive: Grid + Flexbox
+   - Sombras suaves, bordes redondeados y transiciones
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  /* Color tokens */
+  --bg-900: #0b1020; /* page background - deep */
+  --bg-800: #0f1628; /* surface darker */
+  --surface: #111827; /* card surface */
+  --muted: #94a3b8; /* secondary text */
+  --text: #e6eef8; /* main text */
+  --primary: #06b6d4; /* bright cyan accent (primary) */
+  --primary-700: #0891b2;
+  --accent: #7c3aed; /* secondary accent (purple) */
+  --success: #10b981;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 14px;
+  --shadow-1: 0 6px 18px rgba(2,6,23,0.6);
+  --shadow-2: 0 12px 40px rgba(2,6,23,0.65);
+  --space-xs:6px; --space-sm:12px; --space-md:20px; --space-lg:32px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; padding:32px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 60%);
+  color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  display:flex; align-items:flex-start; justify-content:center;
+}
+
+/* Layout container - centered card area */
+.app-wrapper{ width:100%; max-width:1100px; display:flex; gap:var(--space-lg); align-items:flex-start; justify-content:center }
+.contenedor{ width:100%; padding:var(--space-md); }
+
+/* Card */
+.card{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius); padding:18px; box-shadow:var(--shadow-1); border:1px solid rgba(255,255,255,0.03);
+}
+.card-lg{ padding:28px }
+.card-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px }
+.card-title{ font-size:18px; font-weight:600; color:var(--text) }
+.card-sub{ color:var(--muted); font-size:13px }
+
+/* Form / Inputs */
+form{ display:block; width:100% }
+.form-grid{ display:grid; grid-template-columns:1fr; gap:var(--space-md) }
+@media(min-width:880px){ .form-grid{ grid-template-columns:1fr 1fr } }
+.form-group{ display:flex; flex-direction:column; gap:8px }
+label{ color:var(--muted); font-size:13px }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], textarea, select{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  color:var(--text); border:1px solid rgba(255,255,255,0.04); padding:12px 14px; border-radius:10px; font-size:15px;
+  transition:box-shadow .18s ease, transform .12s ease, border-color .12s ease;
+}
+input::placeholder, textarea::placeholder{ color:rgba(255,255,255,0.35) }
+input:focus, textarea:focus, select:focus{ outline:none; border-color:var(--primary); box-shadow:0 8px 30px rgba(6,182,212,0.08); transform:translateY(-2px) }
+
+/* Buttons */
+.btn{ display:inline-flex; align-items:center; gap:10px; justify-content:center; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600; transition:transform .12s ease, box-shadow .12s ease, opacity .12s }
+.btn:active{ transform:translateY(1px) }
+.btn-ghost{ background:transparent; color:var(--text); border:1px solid rgba(255,255,255,0.04) }
+.btn-primary{ background:linear-gradient(90deg,var(--primary), var(--primary-700)); color:#021022; box-shadow:0 12px 36px rgba(6,182,212,0.12) }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:var(--shadow-2) }
+.btn-secondary{ background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(124,58,237,0.06)); color:var(--text); border:1px solid rgba(124,58,237,0.08) }
+.btn-danger{ background:linear-gradient(90deg,#ff5f6d,#ef4444); color:#fff }
+
+/* Actions row inside forms/cards */
+.actions{ display:flex; gap:12px; justify-content:flex-end; align-items:center; margin-top:8px }
+
+/* Message box */
+.message{ padding:10px 12px; border-radius:10px; font-weight:600; display:none }
+.message.show{ display:block }
+.message.error{ background:rgba(239,68,68,0.06); color:var(--danger); border:1px solid rgba(239,68,68,0.12) }
+.message.success{ background:rgba(16,185,129,0.06); color:var(--success); border:1px solid rgba(16,185,129,0.12) }
+
+/* Tables */
+table{ width:100%; border-collapse:collapse; background:transparent; color:var(--text); }
+th, td{ padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.03); text-align:left }
+th{ color:var(--muted); font-size:13px }
+
+/* Modal (simple) */
+.modal{ display:none; position:fixed; inset:0; z-index:1200; background:rgba(2,6,23,0.6); align-items:center; justify-content:center }
+.modal.show{ display:flex }
+.modal-content{ width:90%; max-width:520px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; box-shadow:var(--shadow-2) }
+.close{ background:transparent; border:none; color:var(--muted); font-size:20px; cursor:pointer }
+
+/* Top action small buttons (preserve existing HTML) */
+body > button{ position:fixed; top:20px; right:20px; z-index:1300 }
+body > button + button{ right:140px }
+body > button{ padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--text); border:1px solid rgba(255,255,255,0.03) }
+
+/* Decorative avatar in headings (use icon element `.avatar-icon`) */
+h1{ text-align:center; font-size:28px; margin:0 0 10px 0; display:flex; flex-direction:column; align-items:center }
+.avatar-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:72px; height:72px; border-radius:50%; font-size:32px; color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:0 10px 30px rgba(6,182,212,0.08);
+  margin-bottom:12px;
+}
+
+/* Utilities */
+.flex{ display:flex }
+.center{ display:flex; align-items:center; justify-content:center }
+.muted{ color:var(--muted) }
+
+/* Responsive helpers */
+@media(max-width:700px){ body{ padding:18px } .app-wrapper{ flex-direction:column; gap:18px } .actions{ justify-content:center } }
+
+/* Accessibility: focus ring */
+:focus{ outline:none }
+button:focus, a:focus, input:focus, textarea:focus{ box-shadow:0 0 0 4px rgba(6,182,212,0.08) }
+
+/* Small animations */
+.fade-in{ animation:fadeIn .28s ease both }
+@keyframes fadeIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+
+/* Keep legacy modal close icon and table styles compatible */
+.close:hover{ color:#fff }
+
+
+/* --- Global layout helpers (used across all pages) --- */
+
+:root{
+    --bg-1: linear-gradient(135deg,#0f172a 0%, #0ea5e9 100%);
+}
+
+.contenedor{
+    display:flex; align-items:center; justify-content:center; padding:48px 18px; min-height:100vh;
+}
+
+.card.custom-card{
+    border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(2,6,23,0.35);
+}
+
+.card-header{ background: linear-gradient(90deg,var(--primary), var(--primary-700)); color:#fff; border:none }
+.card-header h2{ margin:0; font-weight:600; display:flex; align-items:center; gap:10px }
+.card-header h2::before{ content:'✨'; display:inline-block }
+
+.card-body{ background: #f8fafc }
+
+.form-control.form-control-lg{ border-radius:10px; padding:14px 16px }
+.btn-primary{ background: linear-gradient(90deg,var(--primary),var(--primary-700)); border:none; box-shadow:0 10px 30px rgba(2,6,23,0.12) }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 50px rgba(2,6,23,0.14) }
+
+.card-footer{ background:transparent; border-top:none }
+.card-footer a{ color: #fff; text-decoration:none }
+
+/* Links and small text enhancements */
+a{ color:var(--primary); }
+
+@media(max-width:768px){
+    .col-md-6, .col-6{ width:100% }
+    .contenedor{ padding:26px }
+}
+
+/* Small utility */
+.text-primary{ color:#062b4f }
